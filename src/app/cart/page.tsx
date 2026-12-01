@@ -1,2 +1,2 @@
 import {redirect} from "next/navigation";
-export default function Cart(){redirect("/app")}
+export default function Cart(){redirect("/app?view=cart")}
