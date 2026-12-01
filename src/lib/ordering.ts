@@ -13,11 +13,11 @@ import {canTransition,type OrderStatus} from "@/lib/domain/order";
 export const tokenSchema=z.string().regex(/^[a-f0-9]{64}$/);
 export const orderInput=z.object({token:tokenSchema,kind:z.enum(["dine_in","takeaway","delivery"]),instructions:z.string().trim().max(300).default(""),tableToken:tokenSchema.optional(),couponCode:z.string().trim().toUpperCase().regex(/^[A-Z0-9-]{0,32}$/).default(""),addressId:z.string().uuid().optional(),lines:z.array(z.object({id:z.string().min(1).max(80),variant:z.enum(["full","half"]),addon:z.boolean(),quantity:z.number().int().min(1).max(20)})).min(1).max(30)});
 export class OrderError extends Error{constructor(message:string,public status=400){super(message)}}
-export async function getCatalog(verifiedTableRestaurantId?:string):Promise<{items:CatalogItem[];enabled:boolean}>{
+export async function getCatalog(verifiedTableRestaurantId?:string):Promise<{items:CatalogItem[];enabled:boolean;restaurantId?:string}>{
  const r=verifiedTableRestaurantId?(await allowedRestaurant(verifiedTableRestaurantId)?{id:verifiedTableRestaurantId}:null):await orderingRestaurant();
  if(!r)return {items:sampleCatalog,enabled:false};const db=database();
  const items=await db.select({id:menuItems.id,name:menuItems.name,category:menuItems.category,description:menuItems.description,image:menuItems.image,veg:menuItems.veg,available:menuItems.available,pricePaise:menuItems.pricePaise,halfPaise:menuItems.halfPaise,addonPaise:menuItems.addonPaise,prepMinutes:menuItems.prepMinutes,sortOrder:menuItems.sortOrder,special:menuItems.special}).from(menuItems).where(eq(menuItems.restaurantId,r.id)).orderBy(menuItems.category,menuItems.sortOrder,menuItems.name);
- return {items,enabled:items.length>0};
+ return {items,enabled:items.length>0,restaurantId:r.id};
 }
 export async function createDemoOrder(raw:unknown,staffContext?:{restaurantId:string;tableSessionId?:string;actorId:string}){
  if(!process.env.DATABASE_URL)throw new OrderError("Demo ordering is not enabled.",503);

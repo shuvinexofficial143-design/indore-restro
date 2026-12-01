@@ -3,7 +3,7 @@ import {z} from "zod";
 import {database} from "@/lib/db";
 import {reservations,eventBookings,restaurantTables} from "@/lib/db/schema";
 import {tokenHash} from "@/lib/domain/auth";
-import {orderingRestaurant,lockDemoWrite} from "@/lib/demo-context";
+import {orderingRestaurant,lockDemoWrite,allowedRestaurant} from "@/lib/demo-context";
 import {allowedBookingTransition,type BookingStatus} from "@/lib/domain/booking";
 import {istDay} from "@/lib/domain/calendar";
 import {OrderError} from "@/lib/ordering";
@@ -57,4 +57,14 @@ export async function bookingStatus(restaurantId:string,id:string,event:boolean,
  const [r]=await tx.select().from(reservations).where(and(eq(reservations.restaurantId,restaurantId),eq(reservations.id,id))).for("update");if(!r||!allowedBookingTransition(r.status,status,r.startsAt,false))throw new OrderError("Invalid reservation transition");
  await tx.update(reservations).set({status}).where(and(eq(reservations.restaurantId,restaurantId),eq(reservations.id,id)));
  });
+}
+
+export async function getBookingStatus(token:string){
+ if(!/^[a-f0-9]{64}$/.test(token)||!process.env.DATABASE_URL)return null;
+ const key=tokenHash(token),db=database();
+ const [r]=await db.select({restaurantId:reservations.restaurantId,id:reservations.id,startsAt:reservations.startsAt,guests:reservations.guests,occasion:reservations.occasion,status:reservations.status}).from(reservations).where(eq(reservations.requestHash,key)).limit(1);
+ if(r){if(!await allowedRestaurant(r.restaurantId))return null;return {id:r.id,event:false,startsAt:r.startsAt,guests:r.guests,occasion:r.occasion,status:r.status};}
+ const [e]=await db.select({restaurantId:eventBookings.restaurantId,id:eventBookings.id,startsAt:eventBookings.startsAt,guests:eventBookings.guests,occasion:eventBookings.occasion,status:eventBookings.status}).from(eventBookings).where(eq(eventBookings.requestHash,key)).limit(1);
+ if(!e||!await allowedRestaurant(e.restaurantId))return null;
+ return {id:e.id,event:true,startsAt:e.startsAt,guests:e.guests,occasion:e.occasion,status:e.status};
 }
