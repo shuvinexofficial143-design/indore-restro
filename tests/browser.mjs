@@ -28,6 +28,7 @@ try {
   await page.getByRole("heading",{name:"Preview details — not booked"}).waitFor();
   await page.getByRole("button",{name:"Clear preview"}).click();
   assert.equal(await page.getByRole("heading",{name:"Preview details — not booked"}).count(),0);
+  await page.goto("http://127.0.0.1:3000/");await page.getByRole("button",{name:"Switch to Hindi"}).click();await page.getByRole("heading",{name:/बेहतरीन स्वाद/}).waitFor();await page.goto("http://127.0.0.1:3000/menu");await page.getByRole("textbox",{name:"व्यंजन खोजें"}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),"Hindi menu overflow");await page.getByRole("button",{name:"Switch to English"}).click();await page.getByRole("textbox",{name:"Search dishes"}).waitFor();
   assert.deepEqual(errors,[],width+"px browser errors");
   await page.close();
   console.log("PASS viewport "+width+": routes, overflow, menu filtering and reservation preview");
