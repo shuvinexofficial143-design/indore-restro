@@ -1,0 +1,2 @@
+import {test} from "node:test";import assert from "node:assert/strict";import {validMediaSlot,mediaPath} from "../src/lib/domain/media-slot.ts";
+test("media placements and paths are allowlisted",()=>{assert.equal(validMediaSlot("website:logo"),true);assert.equal(validMediaSlot("menu:paneer"),true);assert.equal(validMediaSlot("website:arbitrary"),false);assert.equal(validMediaSlot("menu:../secret"),false);assert.throws(()=>mediaPath("https://example.org"));});

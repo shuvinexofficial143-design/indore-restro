@@ -1,0 +1,2 @@
+import {test} from "node:test";import assert from "node:assert/strict";import {parseRetry} from "../src/lib/domain/retry.ts";
+test("only opaque SHA-256 retry keys restore",()=>{const value={key:"a".repeat(64),fingerprint:"b".repeat(64)};assert.deepEqual(parseRetry(JSON.stringify(value)),value);assert.equal(parseRetry("{}"),null);assert.equal(parseRetry("broken"),null);assert.equal(parseRetry(JSON.stringify({...value,fingerprint:"customer address"})),null)});

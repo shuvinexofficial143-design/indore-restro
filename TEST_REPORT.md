@@ -1,4 +1,24 @@
-# Test report — 2026-11-26
-Phase 0: verified CI 45809312810.
-Phase 1: final CI 45815965901 passed all automated checks, including browser interactions and no horizontal overflow at 375, 390, 430, 768, 1440 px. Verified dependency lockfile committed to main. No independent visual image QA or Vercel deployment.
-Phase 2: isolated PostgreSQL 17 CI 45815915339 passed migration, repeat migration, bootstrap seed and production build, then failed browser invalid-login assertion. Fix commit 795cd45 pending CI 45816433911 (database/auth) and 45816433935 (application). No live Neon test, no production login claim.
+# Test report — 2026-12-01
+## Confirmed successful checkpoints
+- Core full integration c198f9f: application 45823050806 and PostgreSQL 45823050698.
+- Cashfree sandbox foundation 1487dc0: application 45823531608 and PostgreSQL 45823531540; no live gateway calls.
+- Extended customer/admin features c5d3fa4: application [45824890432](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45824890432), database [45824890524](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45824890524). Includes repeated migrations, authentication/roles, QR checkout/order idempotency, waiter requests, order transitions/stock deduction, invoice/demo payment, reservation conflict, tenant isolation, coupon/tax and customer accounts/feedback, admin menu/supplier/website/report/QR rotation.
+- ce2abfd application [45825289106](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825289106) passed. Database [45825288973](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825288973) failed after six scripts passed because a browser selector matched both the menu bulk control and the dish editor.
+## Latest expanded tests
+0388b036d28dc09ba5a6a90af889b303099abcc3: corrected menu selectors and added transfer, manual order, audit and kitchen item-readiness browser coverage. See [application](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825788757) and [database](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825788744). Do not claim success before completed results. The latest source has 15 SQL migrations; no actual Neon database or production deployment has been verified.
+
+## December 1 verification
+- 11dd648: both application [45825997181](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825997181) and database [45825997237](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825997237) succeeded, including previously pending expanded admin coverage.
+- 5f80efb calendar/media: application [46646219531](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646219531) and database [46646207794](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646207794) passed.
+- 8519c12 persistent Hindi homepage/menu plus new event and photo-control integration: application [46646515677](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646515677) and database [46646515760](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646515760) passed.
+- Latest booking retry/readiness and translated booking forms (df056f9): [application](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646941915), [database](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646942089) pending at report time. 16 migrations. No live Neon/Vercel or Cashfree sandbox verification.
+
+## Latest December 1 batch
+- df056f9: application 46646941915 and database 46646942089 passed.
+- 40ecd0d: application [46655426137](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46655426137) and database [46655425999](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46655425999) passed; includes Hindi cart and checkout, cart refresh and booking status lookup.
+- 2c733a9: application [46657215513](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46657215513) and database [46657215512](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46657215512) passed with migration 17 and branding/media implementation.
+- a1a4b69: application [46657410621](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46657410621) passed; expanded image browser integration pending at this report. f6c0f1c adds retry persistence and account localization. Newest commit adds lost-response browser test and booking revocation test. Check exact head CI before merging. No live deployment or external payment exercised.
+
+## Corrected verification checkpoint
+- 96a4d60: [application 46658141050](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46658141050) and [database 46658140951](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46658140951) succeeded after fixing a shadowed locale helper and a brittle brand selector. All eight integration scripts passed, including uploaded raster validation/replacement and tenant expiry, simulated lost order response followed by reload/retry with one order, and booking token revocation. This verifies test PostgreSQL, not live Neon.
+- PWA commit 153f828: [application 46658407733](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46658407733), [database 46658407778](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46658407778). Check final status; new offline/online browser test added. No browser installation or external gateway manually verified.

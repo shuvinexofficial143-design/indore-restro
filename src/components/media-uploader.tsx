@@ -1,0 +1,4 @@
+"use client";
+import {useActionState} from "react";
+import {uploadMedia} from "@/app/admin/media/actions";
+export default function MediaUploader({slots}:{slots:{value:string;label:string}[]}){const [state,action,pending]=useActionState(uploadMedia,"");return <form action={action} className="booking-card booking-form"><label>Image placement<select aria-label="Image placement" name="slot">{slots.map(s=><option key={s.value} value={s.value}>{s.label}</option>)}</select></label><label>Choose public demo image<input name="image" type="file" accept="image/png,image/jpeg,image/webp" required/></label><label className="check-inline form-submit"><input type="checkbox" name="consent" required/> I own or have permission to publish this image. It contains no private customer data.</label><button className="btn gold form-submit" disabled={pending}>{pending?"Uploading…":"Upload image"}</button><p role="status" className="form-submit">{state}</p></form>}
