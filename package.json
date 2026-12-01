@@ -24,7 +24,8 @@
     "zod": "^4.0.0",
     "drizzle-orm": "^0.44.7",
     "postgres": "^3.4.7",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",

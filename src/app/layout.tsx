@@ -14,5 +14,5 @@ export const viewport:Viewport={themeColor:"#171512"};
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [content,locale]=await Promise.all([publicContent(),getLocale()]);
   const accent=/^#[0-9a-f]{6}$/i.test(content.accentColor)?content.accentColor:"#d5b578";
-  return <html lang="en"><body style={{"--gold":accent} as React.CSSProperties}><a className="skip" href="#main">Skip to content</a><Header locale={locale}/>{children}<Footer content={content} locale={locale}/><PwaRegister/></body></html>;
+  return <html lang="en"><body style={{"--gold":accent} as React.CSSProperties}><a className="skip" href="#main">Skip to content</a><Header locale={locale} content={content}/>{children}<Footer content={content} locale={locale}/><PwaRegister/></body></html>;
 }
