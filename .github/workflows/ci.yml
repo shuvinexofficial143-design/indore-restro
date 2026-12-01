@@ -42,6 +42,7 @@ jobs:
         run: |
           curl -fsS http://127.0.0.1:3000/api/health >/dev/null || (npm run start -- --port 3000 >/tmp/royal-table.log 2>&1 & sleep 5)
           node tests/browser.mjs
+          node tests/pwa.mjs
   lockfile:
     needs: verify
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/phase-2-auth')
