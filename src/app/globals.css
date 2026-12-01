@@ -23,3 +23,5 @@
 .booking-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0}.booking-calendar a{border:1px solid var(--line);padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:4px;min-width:0}.booking-calendar a[aria-current]{border-color:var(--gold);background:#302819}.booking-calendar strong{font-size:1.4rem;color:var(--gold)}.booking-calendar small,.booking-calendar span{font-size:.75rem;color:var(--muted)}@media(max-width:650px){.booking-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 .language-switch{display:inline-flex;vertical-align:middle;margin-left:10px}.language-switch button{background:transparent;border:1px solid #8a7650;color:var(--cream);padding:3px 10px;border-radius:3px;font-size:12px;line-height:1.4}[lang=hi] h1,[lang=hi] h2{font-family:Arial,"Nirmala UI",sans-serif;letter-spacing:0;line-height:1.3}[lang=hi] .eyebrow{letter-spacing:0}
+
+.brand>span:last-child{min-width:0;overflow-wrap:anywhere}.brand-icon{flex-shrink:0}.brand{max-width:100%}
