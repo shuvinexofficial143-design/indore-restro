@@ -14,21 +14,27 @@ try{
  const [table]=await db`insert into restaurant_tables(restaurant_id,label,capacity) values(${r.id},'Test Table 01',4) returning id`;
  const tableToken=token();
  const [session]=await db`insert into table_sessions(restaurant_id,table_id,token_hash,waiter_user_id,expires_at) values(${r.id},${table.id},${tokenHash(tableToken)},${waiter.id},now()+interval '1 hour') returning id`;
- const guest=await browser.newPage({viewport:{width:390,height:844}});
+ const guest=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block"});
  await guest.goto(origin+"/table/"+tableToken);
  await guest.getByRole("heading",{name:"Test Table 01"}).waitFor();
  await guest.getByLabel("Search food").fill("Paneer Butter Masala");
  await guest.getByRole("button",{name:"Add",exact:true}).click();
  await guest.getByRole("button",{name:"View cart"}).click();
  await guest.getByRole("button",{name:"Continue to checkout"}).click();
+ // Commit the first request on the server, then simulate a lost network response.
+ let firstKey="",firstStatus=0;
+ await guest.route("**/api/orders",async route=>{firstKey=route.request().postDataJSON().token;const result=await route.fetch();firstStatus=result.status();await route.abort("failed")},{times:1});
+ await guest.getByRole("button",{name:"Place demo order"}).click();
+ await guest.getByRole("link",{name:"Check previous order attempt"}).waitFor();assert.equal(firstStatus,201);assert.match(firstKey,/^[a-f0-9]{64}$/);
+ await guest.goto(origin+"/table/"+tableToken);await guest.getByRole("button",{name:"View cart"}).click();await guest.getByRole("button",{name:"Continue to checkout"}).click();
  const submission=guest.waitForResponse(r=>r.url().endsWith("/api/orders")&&r.request().method()==="POST");
  await guest.getByRole("button",{name:"Place demo order"}).click();
- const response=await submission;assert.equal(response.status(),201,"Customer order response");
+ const response=await submission;assert.equal(response.status(),200,"Lost response retry must reuse order");assert.equal(response.request().postDataJSON().token,firstKey);
  await guest.waitForURL("**/track/**");
  await guest.getByRole("heading",{name:"pending",exact:true}).waitFor();
  const tracking=guest.url().split("/").pop();
  const [order]=await db`select id,total_paise,table_session_id from orders where tracking_hash=${tokenHash(tracking)}`;
- assert.equal(order.total_paise,28900);assert.equal(order.table_session_id,session.id);
+ const [orderCount]=await db`select count(*)::int as n from orders where table_session_id=${session.id}`;assert.equal(orderCount.n,1);assert.equal(order.total_paise,28900);assert.equal(order.table_session_id,session.id);
  const body={token:tracking,kind:"dine_in",tableToken,instructions:"",lines:[{id:"paneer",variant:"full",addon:false,quantity:1}]};
  async function post(path,body){return guest.request.post(origin+path,{headers:{origin,"content-type":"application/json"},data:body})}
  assert.equal((await post("/api/orders",body)).status(),200);
