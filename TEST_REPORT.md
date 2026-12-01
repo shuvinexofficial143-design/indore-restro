@@ -1,4 +1,4 @@
-# Test report — 2026-11-26
+# Test report — 2026-12-01
 ## Confirmed successful checkpoints
 - Core full integration c198f9f: application 45823050806 and PostgreSQL 45823050698.
 - Cashfree sandbox foundation 1487dc0: application 45823531608 and PostgreSQL 45823531540; no live gateway calls.
@@ -6,3 +6,9 @@
 - ce2abfd application [45825289106](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825289106) passed. Database [45825288973](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825288973) failed after six scripts passed because a browser selector matched both the menu bulk control and the dish editor.
 ## Latest expanded tests
 0388b036d28dc09ba5a6a90af889b303099abcc3: corrected menu selectors and added transfer, manual order, audit and kitchen item-readiness browser coverage. See [application](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825788757) and [database](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825788744). Do not claim success before completed results. The latest source has 15 SQL migrations; no actual Neon database or production deployment has been verified.
+
+## December 1 verification
+- 11dd648: both application [45825997181](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825997181) and database [45825997237](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/45825997237) succeeded, including previously pending expanded admin coverage.
+- 5f80efb calendar/media: application [46646219531](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646219531) and database [46646207794](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646207794) passed.
+- 8519c12 persistent Hindi homepage/menu plus new event and photo-control integration: application [46646515677](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646515677) and database [46646515760](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646515760) passed.
+- Latest booking retry/readiness and translated booking forms (df056f9): [application](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646941915), [database](https://github.com/shuvinexofficial143-design/indore-restro/actions/runs/46646942089) pending at report time. 16 migrations. No live Neon/Vercel or Cashfree sandbox verification.

@@ -11,10 +11,10 @@ Use `ENABLE_DEMO_ORDERS=1` only for the dedicated demo database. Set APP_URL to 
 - Public: /, /menu, /reserve, /events
 - Customer: /app, /cart, /checkout, /account, /orders, /track/[token], /table/[token]
 - Staff: /login, /staff, /admin, /kitchen, /waiter
-- Admin: orders and manual orders, billing, tables, reservations, menu, pricing, inventory, staff, customers, website, audit and reports
+- Admin: orders and manual orders, billing, tables, reservations, menu, pricing, inventory, staff, customers, website, audit, reports and system readiness
 - Demo: /demo and /assistant (rule-based catalog assistant)
 ## Checks
 `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. GitHub Actions uses Chromium and temporary PostgreSQL 17 for browser and transaction integration tests. See TEST_REPORT.md for verified commits and latest pending changes.
 ## Architecture
 Next.js App Router, React, TypeScript, Tailwind CSS, Zod, Drizzle ORM and PostgreSQL. Server-side RBAC and restaurant scoping, hashed session/QR tokens, transactional order/payment/inventory operations, INR integer paise, Asia/Kolkata report ranges.
-Read PROJECT_SPEC.md, DATABASE_SCHEMA.md, DEVELOPMENT_STATUS.md, CLIENT_DEMO_GUIDE.md, API_DOCUMENTATION.md, CASHFREE_SANDBOX.md and AI_INTEGRATION.md. Live deployment, payment provider exercise and production security/privacy/media review remain outstanding.
+Public homepage/menu and reservation/event forms support a persistent English/Hindi preference. Staff and custom catalog data remain English. Read DEPLOYMENT_GUIDE.md, PROJECT_SPEC.md, DATABASE_SCHEMA.md, DEVELOPMENT_STATUS.md, CLIENT_DEMO_GUIDE.md, API_DOCUMENTATION.md, CASHFREE_SANDBOX.md and AI_INTEGRATION.md. Live deployment, payment provider exercise and production security/privacy/media review remain outstanding.
